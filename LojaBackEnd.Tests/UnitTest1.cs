@@ -121,6 +121,6 @@ public async Task DeleteProduto_Inexistente_DeveRetornarNotFound()
     var resposta = await _client.DeleteAsync("/api/produtos/999999");
 
     // Expectativa incorreta propositalmente para demonstrar a falha
-    Assert.Equal(HttpStatusCode.OK, resposta.StatusCode);
+    Assert.Equal(HttpStatusCode.NotFound, resposta.StatusCode);
 }
 }
